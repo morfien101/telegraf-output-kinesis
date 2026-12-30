@@ -53,7 +53,7 @@ func TestPartitionKey(t *testing.T) {
 			Method: "not supported",
 		},
 	}
-	assert.Equal("", k.getPartitionKey(testPoint), "PartitionKey should be value of ''")
+	assert.Equal("telegraf", k.getPartitionKey(testPoint), "Unsupported methods should fall back to telegraf")
 
 	k = KinesisOutput{
 		Partition: &Partition{
